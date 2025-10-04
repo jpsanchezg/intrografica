@@ -5,13 +5,17 @@ using namespace std;
 #include <GLFW/glfw3.h>
 #include <cmath>
 
+#include <glm/glm.hpp>
+#include <glm/gtc/matrix_transform.hpp>
+#include <glm/gtc/type_ptr.hpp>
+
 const char* vertexShaderSource = R"(
 #version 330 core
 layout (location = 0) in vec3 aPos;
-
+uniform mat4 transform;
 void main()
 {
-    gl_Position = vec4(aPos, 1.0);
+    gl_Position = transform * vec4(aPos, 1.0);
 }
 )";
 
@@ -50,14 +54,38 @@ int main() {
     glShaderSource(vertexShader, 1, &vertexShaderSource, NULL);
     glCompileShader(vertexShader);
 
+    // Verificación de compilación del vertex shader
+    GLint success;
+    GLchar infoLog[512];
+    glGetShaderiv(vertexShader, GL_COMPILE_STATUS, &success);
+    if (!success) {
+        glGetShaderInfoLog(vertexShader, 512, NULL, infoLog);
+        std::cout << "ERROR::SHADER::VERTEX::COMPILATION_FAILED\n" << infoLog << std::endl;
+    }
+
     GLuint fragmentShader = glCreateShader(GL_FRAGMENT_SHADER);
     glShaderSource(fragmentShader, 1, &fragmentShaderSource, NULL);
     glCompileShader(fragmentShader);
+
+    // Verificación de compilación del fragment shader
+    glGetShaderiv(fragmentShader, GL_COMPILE_STATUS, &success);
+    if (!success) {
+        glGetShaderInfoLog(fragmentShader, 512, NULL, infoLog);
+        std::cout << "ERROR::SHADER::FRAGMENT::COMPILATION_FAILED\n" << infoLog << std::endl;
+    }
 
     GLuint shaderProgram = glCreateProgram();
     glAttachShader(shaderProgram, vertexShader);
     glAttachShader(shaderProgram, fragmentShader);
     glLinkProgram(shaderProgram);
+
+    // Verificación de enlace del programa
+    glGetProgramiv(shaderProgram, GL_LINK_STATUS, &success);
+    if (!success) {
+        glGetProgramInfoLog(shaderProgram, 512, NULL, infoLog);
+        std::cout << "ERROR::SHADER::PROGRAM::LINKING_FAILED\n" << infoLog << std::endl;
+    }
+
     glDeleteShader(vertexShader);
     glDeleteShader(fragmentShader);
 
@@ -104,11 +132,31 @@ int main() {
 
     glClearColor(0.0f, 0.0f, 0.0f, 1.0f);
 
+    GLint transformLoc = glGetUniformLocation(shaderProgram, "transform");
 
     while (!glfwWindowShouldClose(window)) {
         glClear(GL_COLOR_BUFFER_BIT);
 
         glUseProgram(shaderProgram);
+
+        // Calcular la matriz de transformación
+        glm::mat4 transform = glm::mat4(1.0f); // Identity matrix
+
+        // Rotación (90 grados por segundo)
+        float angle = static_cast<float>(glfwGetTime()) * glm::radians(90.0f); // 90 grados por segundo
+        transform = glm::rotate(transform, angle, glm::vec3(0.0f, 0.0f, 1.0f));
+
+        // Traslación (mover hacia la derecha y arriba un poco)
+        transform = glm::translate(transform, glm::vec3(0.2f, 0.2f, 0.0f));
+
+        // Sesgado (shear en X basado en Y)
+        glm::mat4 shear = glm::mat4(1.0f);
+        shear[0][1] = 0.5f * cos(static_cast<float>(glfwGetTime())); // Sesgado dinámico
+        transform = shear * transform;
+
+        // Enviar la matriz al shader
+        glUniformMatrix4fv(transformLoc, 1, GL_FALSE, glm::value_ptr(transform));
+
         glBindVertexArray(VAO);
 
         glDrawArrays(GL_TRIANGLES, 0, 18);
