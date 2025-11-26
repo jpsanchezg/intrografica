@@ -1,2 +1,13 @@
 ﻿  Main.cpp
+D:\github\intrografica\taller 1\Main.cpp(62,31): warning C4244: '=': conversion from 'double' to 'float', possible loss of data
+D:\github\intrografica\taller 1\Main.cpp(62,45): warning C4244: '=': conversion from 'double' to 'float', possible loss of data
+D:\github\intrografica\taller 1\Main.cpp(63,19): warning C4244: 'initializing': conversion from 'double' to 'float', possible loss of data
+D:\github\intrografica\taller 1\Main.cpp(63,49): warning C4244: 'initializing': conversion from 'double' to 'float', possible loss of data
+D:\github\intrografica\taller 1\Main.cpp(64,13): warning C4244: '=': conversion from 'double' to 'float', possible loss of data
+D:\github\intrografica\taller 1\Main.cpp(64,27): warning C4244: '=': conversion from 'double' to 'float', possible loss of data
+D:\github\intrografica\taller 1\Main.cpp(331,28): warning C4244: 'initializing': conversion from 'double' to 'float', possible loss of data
+glfw3.lib(input.obj) : warning LNK4099: PDB 'glfw3.pdb' was not found with 'glfw3.lib(input.obj)' or at 'D:\github\intrografica\taller 1\x64\Debug\glfw3.pdb'; linking object as if no debug info
+glfw3.lib(monitor.obj) : warning LNK4099: PDB 'glfw3.pdb' was not found with 'glfw3.lib(monitor.obj)' or at 'D:\github\intrografica\taller 1\x64\Debug\glfw3.pdb'; linking object as if no debug info
+glfw3.lib(null_monitor.obj) : warning LNK4099: PDB 'glfw3.pdb' was not found with 'glfw3.lib(null_monitor.obj)' or at 'D:\github\intrografica\taller 1\x64\Debug\glfw3.pdb'; linking object as if no debug info
+glfw3.lib(win32_window.obj) : warning LNK4099: PDB 'glfw3.pdb' was not found with 'glfw3.lib(win32_window.obj)' or at 'D:\github\intrografica\taller 1\x64\Debug\glfw3.pdb'; linking object as if no debug info
   taller 1.vcxproj -> D:\github\intrografica\taller 1\x64\Debug\taller 1.exe
